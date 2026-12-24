@@ -355,29 +355,43 @@ export const SpeakerIdView: React.FC<SpeakerIdViewProps> = ({
                 )}
 
                 {/* Channel Label + Azimuth + Output # */}
-                <text
-                  x="0"
-                  y={isOverhead ? -23 : 29}
-                  textAnchor="middle"
-                  fill={isActive ? (isOverhead ? '#8ad6ff' : '#ffad3b') : '#eceef2'}
-                  fontSize="11"
-                  fontWeight="600"
-                  fontFamily="IBM Plex Mono, monospace"
-                >
-                  {s.shortLabel}
-                </text>
-                <text
-                  x="0"
-                  y={isOverhead ? -34 : 40}
-                  textAnchor="middle"
-                  fill={unrouted ? '#e5484d' : '#7a8599'}
-                  fontSize="9"
-                  fontFamily="IBM Plex Mono, monospace"
-                >
-                  {unrouted
-                    ? 'NO OUTPUT'
-                    : `CH ${outIdx + 1} • ${s.azimuthDeg > 0 ? `+${s.azimuthDeg}` : s.azimuthDeg}°`}
-                </text>
+                {(() => {
+                  const labelAbove =
+                    s.id === 'FL' ||
+                    s.id === 'FC' ||
+                    s.id === 'FR' ||
+                    s.id === 'TRL' ||
+                    s.id === 'TRR';
+                  const yMain = labelAbove ? -23 : 29;
+                  const ySub = labelAbove ? -34 : 40;
+                  return (
+                    <>
+                      <text
+                        x="0"
+                        y={yMain}
+                        textAnchor="middle"
+                        fill={isActive ? (isOverhead ? '#8ad6ff' : '#ffad3b') : '#eceef2'}
+                        fontSize="11"
+                        fontWeight="600"
+                        fontFamily="IBM Plex Mono, monospace"
+                      >
+                        {s.shortLabel}
+                      </text>
+                      <text
+                        x="0"
+                        y={ySub}
+                        textAnchor="middle"
+                        fill={unrouted ? '#e5484d' : '#7a8599'}
+                        fontSize="9"
+                        fontFamily="IBM Plex Mono, monospace"
+                      >
+                        {unrouted
+                          ? 'NO OUTPUT'
+                          : `CH ${outIdx + 1} • ${s.azimuthDeg > 0 ? `+${s.azimuthDeg}` : s.azimuthDeg}°`}
+                      </text>
+                    </>
+                  );
+                })()}
               </g>
             );
           })}

@@ -153,19 +153,19 @@ export const Visualizer3DView: React.FC<Visualizer3DViewProps> = ({
     controls.maxPolarAngle = Math.PI * 0.495;
     controls.update();
 
-    // Restrained realistic studio lighting
-    const hemiLight = new THREE.HemisphereLight('#b5c4dc', '#181b22', 0.65);
+    // Restrained realistic studio lighting (clear architectural visibility)
+    const hemiLight = new THREE.HemisphereLight('#d6e2f5', '#232834', 1.15);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight('#fff2e0', 0.9);
-    keyLight.position.set(2.8, 4.6, 3.2);
+    const keyLight = new THREE.DirectionalLight('#fff3e2', 1.35);
+    keyLight.position.set(2.8, 4.8, 3.2);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.width = 1024;
     keyLight.shadow.mapSize.height = 1024;
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight('#6c8bb8', 0.35);
-    fillLight.position.set(-3.5, 2.5, -2.5);
+    const fillLight = new THREE.DirectionalLight('#8ab0e0', 0.65);
+    fillLight.position.set(-3.5, 2.8, -2.5);
     scene.add(fillLight);
 
     // Room dimensions: 6.0 x 6.0 x 2.8m
@@ -175,25 +175,26 @@ export const Visualizer3DView: React.FC<Visualizer3DViewProps> = ({
 
     // Floor & acoustic meter grid
     const floorMat = new THREE.MeshStandardMaterial({
-      color: '#11141b',
-      roughness: 0.88,
-      metalness: 0.08
+      color: '#151922',
+      roughness: 0.85,
+      metalness: 0.1
     });
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(W, D), floorMat);
     floor.rotation.x = -Math.PI / 2;
     floor.receiveShadow = true;
     scene.add(floor);
 
-    const grid = new THREE.GridHelper(W, 12, '#282f3d', '#191e28');
+    const grid = new THREE.GridHelper(W, 12, '#343d4f', '#202634');
     grid.position.y = 0.005;
     scene.add(grid);
 
-    // Walls & Ceiling (toggleable X-ray transparency)
+    // Walls & Ceiling: FrontSide faces inward, so looking from outside automatically
+    // cuts away the nearest walls while keeping far walls solid (X-ray fades far walls too)
     const wallMat = new THREE.MeshStandardMaterial({
-      color: '#141820',
-      roughness: 0.9,
-      metalness: 0.05,
-      side: THREE.DoubleSide,
+      color: '#181d27',
+      roughness: 0.88,
+      metalness: 0.08,
+      side: THREE.FrontSide,
       transparent: true,
       opacity: 0.94
     });
