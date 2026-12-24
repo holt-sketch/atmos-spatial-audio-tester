@@ -1,0 +1,29 @@
+appId: com.atmos.spatialaudiotester
+productName: Atmos Spatial Audio Tester
+copyright: Copyright © 2026 Atmos Spatial Audio Tester
+directories:
+  buildResources: build
+  output: dist
+files:
+  - out/**/*
+  - package.json
+extraResources:
+  - from: native/win-audio-helper/build/Release/win-audio-helper.exe
+    to: bin/win-audio-helper.exe
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: zip
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Atmos Spatial Audio Tester
+  artifactName: Atmos-Spatial-Audio-Tester-Setup-${version}-x64.${ext}
+artifactName: Atmos-Spatial-Audio-Tester-${version}-x64.${ext}

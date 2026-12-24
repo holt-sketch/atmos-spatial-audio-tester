@@ -1,0 +1,7 @@
+node_modules/
+out/
+dist/
+native/win-audio-helper/build/
+native/win-audio-helper/build-check/
+*.log
+.DS_Store
