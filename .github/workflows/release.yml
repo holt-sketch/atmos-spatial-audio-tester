@@ -33,7 +33,7 @@ jobs:
 
       - name: Build native C++ Windows Audio Helper (MSVC — WASAPI & ISpatialAudioClient)
         run: |
-          cmake -S native/win-audio-helper -B native/win-audio-helper/build -G "Visual Studio 17 2022" -A x64
+          cmake -S native/win-audio-helper -B native/win-audio-helper/build -A x64
           cmake --build native/win-audio-helper/build --config Release
 
       - name: Build Electron app & package Windows NSIS installer + zip
